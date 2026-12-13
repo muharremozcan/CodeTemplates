@@ -15,12 +15,12 @@ class Tree:
         Geef ValueError als de ouder ontbreekt of het kind al bestaat.
         """
         if parent not in self._parents or child in self._parents:
-            return ValueError()
+            raise ValueError()
         self._parents[child] = parent
 
     def vertices(self) -> list[int]:
         """Geef een nieuwe lijst met alle knooplabels."""
-        return [self._parents.keys()]
+        return list(self._parents.keys())
 
     def parent_of(self, vertex: int) -> int | None:
         """Geef de ouder terug, of None voor de wortel.
@@ -36,7 +36,7 @@ class Tree:
         """Geef de knopen zonder kinderen, behalve de wortel."""
         result = []
         for item in self._parents:
-            if item not in self._parents.values() and item not in self.root:
+            if item not in self._parents.values() and item != self.root:
                 result.append(item)
         return result
 
@@ -45,7 +45,10 @@ class Tree:
 
         Geef ValueError voor een onbekende knoop, de wortel of een knoop met kinderen.
         """
-        raise NotImplementedError
+        if vertex not in self._parents or vertex == self.root or vertex in self._parents.values():
+            raise ValueError()
+
+        self._parents.pop(vertex)
 
 
 # Gegeven hulpmiddel om een kleine boom te tekenen.
