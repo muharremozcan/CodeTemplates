@@ -75,5 +75,25 @@ def bfs_with_distances(graph: GraphList, start: int) -> tuple[Tree, dict[int, in
 
     if start not in graph.vertices():
         raise ValueError("Onbekende knoop")
-    
-    raise NotImplementedError
+
+    boom = Tree(start)
+    afstand = {start:0}
+    queue = deque()
+
+    for buur in graph.neighbours(start):
+        queue.append((start, buur))
+
+    while queue:
+        u, v = queue.popleft()
+
+        if v in afstand:
+            continue
+
+        boom.add_child(u, v)
+        afstand[v] = afstand[u] + 1
+
+        for buur in graph.neighbours(v):
+            queue.append((v, buur))
+
+    return boom, afstand
+
