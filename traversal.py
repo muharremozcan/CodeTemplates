@@ -9,6 +9,27 @@ def dfs_spanning_tree(graph: GraphList, start: int) -> Tree:
 
     De startknoop wordt de wortel. Een onbekende start geeft ValueError.
     """
+    boom = Tree(start) # Boom met de knoop start als wortel
+    bezocht = {start} 
+    stack = []
+
+    for buur in graph.neighbours(start): # De buren van start op de stack
+        stack.append((start, buur))
+
+    while stack:
+        u, v = stack.pop()
+        if v in bezocht:
+            continue
+        
+        boom.add_child(u, v)
+        bezocht.add(v)
+
+        for buur in graph.neighbours(v): # De buren van de huidige knoop
+            stack.append((v, buur))
+
+    return boom
+
+
     raise NotImplementedError
 
 

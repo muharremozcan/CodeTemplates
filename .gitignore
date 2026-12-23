@@ -1,0 +1,11 @@
+__pycache__/analyse.cpython-315.pyc
+__pycache__/gegevens.cpython-315.pyc
+__pycache__/grafen.cpython-315.pyc
+__pycache__/prufer.cpython-315.pyc
+__pycache__/traversal.cpython-315.pyc
+__pycache__/Tree.cpython-315.pyc
+tests/__pycache__/test_afstanden.cpython-315-pytest-9.2.0.pyc
+tests/__pycache__/test_analyse.cpython-315-pytest-9.2.0.pyc
+tests/__pycache__/test_prufer.cpython-315-pytest-9.2.0.pyc
+tests/__pycache__/test_traversal.cpython-315-pytest-9.2.0.pyc
+__pycache__/Tree.cpython-315.pyc
