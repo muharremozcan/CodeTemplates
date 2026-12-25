@@ -43,7 +43,20 @@ def path_from_root(tree: Tree, target: int) -> list[int]:
 
     Volg de ouders vanaf target. Geef ValueError als target ontbreekt.
     """
-    raise NotImplementedError
+
+    # Van de huidge target node naar boven toe naar de wortel. De lijst vervolgens omdraaien zodat het van de wortel -> target is
+    if target not in tree.vertices():
+        raise ValueError("target ontbreekt")
+
+    result = []
+    huidige_knoop = target
+    while huidige_knoop is not None:
+        result.append(huidige_knoop)
+        huidige_knoop = tree.parent_of(huidige_knoop)
+        
+    result.reverse()
+    return result
+
 
 
 def analyse_network(network: Netwerk, target: int | None = None) -> Analyse:
