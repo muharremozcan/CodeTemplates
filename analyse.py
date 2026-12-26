@@ -69,8 +69,48 @@ def analyse_network(network: Netwerk, target: int | None = None) -> Analyse:
     4. Controleer voor beide bomen of coderen en decoderen met Prüfer
        dezelfde knopen en ouders oplevert.
     """
-    raise NotImplementedError
 
+    # Stap 1
+    DFS = dfs_spanning_tree(network.graaf, network.start)
+    BFS, afstanden = bfs_with_distances(network.graaf, network.start)
+
+    knopen = sorted(network.graaf.vertices())
+    langer = 0
+    best_target = knopen[0]
+    best_verschil = -1
+
+    for k in knopen:
+        DFS_len = len(path_from_root(DFS, k)) - 1
+        verschil = DFS_len - afstanden[k]
+        if verschil > 0:
+            langer += 1
+        if verschil > best_verschil:
+            best_verschil = verschil
+            best_target = k
+
+    # 3. Kies de doellocatie
+    kies_target = best_target if target is None else target
+    DFS_pad = path_from_root(DFS, kies_target)
+    BFS_pad = path_from_root(BFS, kies_target)
+
+    # 4. Controleer Prüfer encode -> decode voor beide bomen
+    DFS_prufen = encode_prufer(DFS)
+    DFS_prufen_bool = same_tree(DFS, decode_prufer(DFS_prufen))
+
+    BFS_prufen = encode_prufer(BFS)
+    BFS_prufen_bool = same_tree(BFS, decode_prufer(BFS_prufen))
+
+    return Analyse(langer, DFS_pad, BFS_pad, DFS_prufen_bool, BFS_prufen_bool)
+
+
+def same_tree(t1: Tree, t2: Tree) -> bool:
+    """Controleer of twee bomen dezelfde knopen en ouders hebben."""
+    v1 = set(t1.vertices())
+    v2 = set(t2.vertices())
+
+    if v1 != v2:
+        return False
+    return all(t1.parent_of(v) == t2.parent_of(v) for v in v1)
 
 def main() -> None:
     """Vergelijk alle DFS-paden met de BFS-afstanden vanaf Rolla.
