@@ -14,8 +14,13 @@ class Tree:
 
         Geef ValueError als de ouder ontbreekt of het kind al bestaat.
         """
-        if parent not in self._parents or child in self._parents:
-            raise ValueError()
+
+        if parent not in self._parents:
+            raise ValueError("Ouder: " + str(parent) + " ontbreekt in de boom.")
+        
+        if child in self._parents:
+            raise ValueError("Kind: " + str(child) + " bestaat al in de ouder.")
+        
         self._parents[child] = parent
 
     def vertices(self) -> list[int]:
@@ -27,9 +32,11 @@ class Tree:
 
         Geef ValueError als de knoop onbekend is.
         """
+
         if vertex not in self._parents:
-            raise ValueError()
-        
+            raise ValueError("Knoop: " + str(vertex) + " ontbreekt uit de boom.")
+
+        # Voor de wortel is de ouder al None
         return self._parents[vertex]
 
     def leaves(self) -> list[int]:
@@ -45,9 +52,16 @@ class Tree:
 
         Geef ValueError voor een onbekende knoop, de wortel of een knoop met kinderen.
         """
-        if vertex not in self._parents or vertex == self.root or vertex in self._parents.values():
-            raise ValueError()
+        
+        if vertex not in self._parents:
+            raise ValueError("Knoop: " + str(vertex) + " is onbekend.")
 
+        if vertex == self.root:
+            raise ValueError("Knoop: " + str(vertex) + " is de wortel.")
+
+        if vertex in self._parents.values():
+            raise ValueError("Knoop: " + str(vertex) + " is een knoop met kinderen.")
+        
         self._parents.pop(vertex)
 
 
