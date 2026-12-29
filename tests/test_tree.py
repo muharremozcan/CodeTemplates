@@ -82,7 +82,7 @@ def test_remove_leaf_rejects_invalid_vertices(vertex):
     assert tree.parent_of(1) == 0
     assert tree.parent_of(2) == 1
 
-# --- Voeg deze tests toe onderaan in test_tree.py ---
+# --- Extra tests voor Tree ---
 
 
 def test_new_tree_has_no_leaves():
@@ -141,7 +141,6 @@ def test_removed_leaf_can_be_readded_under_another_parent():
     assert tree.leaves() == [2]
     assert sorted(tree.vertices()) == [0, 1, 2]
 
-# --- Extra tests voor Tree ---
 
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 

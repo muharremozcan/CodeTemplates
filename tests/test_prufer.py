@@ -51,7 +51,7 @@ def test_decode_prufer(code, parents):
     assert input_code == code
 
 
-# --- Nieuwe testen toegevoegd onderaan tests/test_prufer.py ---
+# --- Extra tests voor encode_prufer en decode_prufer ---
 
 
 @pytest.mark.parametrize("code", [list(c) for c in product(range(4), repeat=2)])
@@ -98,7 +98,6 @@ def test_encode_independent_of_insertion_order():
     assert encode_prufer(t1) == [1, 0, 2, 2]
     assert encode_prufer(t2) == [1, 0, 2, 2]
 
-# --- Extra tests voor encode_prufer en decode_prufer ---
 
 
 def _parents_map(tree: Tree) -> dict[int, int | None]:
