@@ -46,7 +46,7 @@ def path_from_root(tree: Tree, target: int) -> list[int]:
 
     # Van de huidge target node naar boven toe naar de wortel. De lijst vervolgens omdraaien zodat het van de wortel -> target is
     if target not in tree.vertices():
-        raise ValueError("target ontbreekt")
+        raise ValueError("Doel: " + str(target) + " is niet in de boom.")
 
     result = []
     huidige_knoop = target
