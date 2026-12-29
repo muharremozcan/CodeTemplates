@@ -42,7 +42,7 @@ def bfs_spanning_tree(graph: GraphList, start: int) -> Tree:
 
     # Is hetzelfde enkel met FIFO inplaats van LIFO
     if start not in graph.vertices():
-        raise ValueError("Onbekende knoop")
+        raise ValueError("Knoop: " + str(start) + " is niet in de graaf.")
     
     boom = Tree(start)
     bezocht = {start}
@@ -74,7 +74,7 @@ def bfs_with_distances(graph: GraphList, start: int) -> tuple[Tree, dict[int, in
     """
 
     if start not in graph.vertices():
-        raise ValueError("Onbekende knoop")
+        raise ValueError("Knoop: " + str(start) + " is niet in de graaf.")
 
     boom = Tree(start)
     afstand = {start:0}
