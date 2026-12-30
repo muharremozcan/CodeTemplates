@@ -44,13 +44,16 @@ def path_from_root(tree: Tree, target: int) -> list[int]:
     Volg de ouders vanaf target. Geef ValueError als target ontbreekt.
     """
 
-    # Van de huidge target node naar boven toe naar de wortel. De lijst vervolgens omdraaien zodat het van de wortel -> target is
+    # Van de huidge target node naar boven toe naar de wortel. 
+    # De lijst vervolgens omdraaien zodat het van de wortel -> target is
+
     if target not in tree.vertices():
         raise ValueError("Doel: " + str(target) + " is niet in de boom.")
 
     result = []
     huidige_knoop = target
-    while huidige_knoop is not None:
+
+    while huidige_knoop is not None: # Parent van root is None
         result.append(huidige_knoop)
         huidige_knoop = tree.parent_of(huidige_knoop)
         
@@ -70,15 +73,16 @@ def analyse_network(network: Netwerk, target: int | None = None) -> Analyse:
        dezelfde knopen en ouders oplevert.
     """
 
-    # Stap 1
+    # 1. Bouw de DFS-boom en de BFS-boom met afstanden.
     DFS = dfs_spanning_tree(network.graaf, network.start)
     BFS, afstanden = bfs_with_distances(network.graaf, network.start)
 
     knopen = sorted(network.graaf.vertices())
     langer = 0
-    best_target = knopen[0]
+    best_target = knopen[0] # doellocatie
     best_verschil = -1
 
+    # 2. Tel voor hoeveel locaties het DFS-pad langer is dan de BFS-afstand.
     for k in knopen:
         DFS_len = len(path_from_root(DFS, k)) - 1
         verschil = DFS_len - afstanden[k]
@@ -88,12 +92,14 @@ def analyse_network(network: Netwerk, target: int | None = None) -> Analyse:
             best_verschil = verschil
             best_target = k
 
-    # 3. Kies de doellocatie
+    # 3. Gebruik target als doellocatie. Kies zonder target de locatie met het
+    #    grootste verschil, bij gelijkstand die met het kleinste ID.
     kies_target = best_target if target is None else target
     DFS_pad = path_from_root(DFS, kies_target)
     BFS_pad = path_from_root(BFS, kies_target)
 
-    # 4. Controleer Prüfer encode -> decode voor beide bomen
+    # 4. Controleer voor beide bomen of coderen en decoderen met Prüfer
+    #    dezelfde knopen en ouders oplevert.
     DFS_prufen = encode_prufer(DFS)
     DFS_prufen_bool = same_tree(DFS, decode_prufer(DFS_prufen))
 
