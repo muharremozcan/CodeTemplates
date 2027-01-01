@@ -3,7 +3,7 @@
     "python.testing.unittestEnabled": false,
     "python.testing.pytestPath": "/opt/homebrew/bin/pytest",
     "python.testing.pytestArgs": [
-        "."
+        "tests"
     ],
     "python-envs.defaultEnvManager": "ms-python.python:system",
     "python.testing.unittestArgs": [

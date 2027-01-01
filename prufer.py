@@ -38,8 +38,8 @@ def decode_prufer(code: list[int]) -> Tree:
     gebruikt = set()
 
     for i in range(n-1):
-        verbonden = gebruikt | set(vaders[i:])
-        zoon = min(k for k in range(1, n) if k not in verbonden)
+        verbonden = gebruikt | set(vaders[i:]) # Unie van de gebruikte en vaders[i:]
+        zoon = min(k for k in range(1, n) if k not in verbonden) # Min van 1 tot n dat niet in verbonden zit
         zonen.append(zoon)
         gebruikt.add(zoon)
 
